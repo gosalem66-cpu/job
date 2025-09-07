@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>ملف الشركة - شركتك</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+      color: #333;
+      direction: rtl;
+    }
+
+    header {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header a.logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #4CAF50;
+      text-decoration: none;
+    }
+
+    .company-profile {
+      max-width: 1000px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .company-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .company-header img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+    }
+
+    .company-header h2 {
+      margin: 0;
+      font-size: 26px;
+      color: #4CAF50;
+    }
+
+    .follow-btn {
+      margin-left: auto;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .follow-btn:hover { background: #43a047; }
+
+    .company-info {
+      margin-top: 20px;
+    }
+    .company-info p { margin: 8px 0; }
+
+    .jobs-section {
+      margin-top: 30px;
+    }
+    .job-card {
+      background: #f8f8f8;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+    .job-card:hover { background: #e8f5e9; }
+
+    .job-card button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .job-card button:hover { background: #43a047; }
+
+    .filter-search {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .filter-search select, .filter-search input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .statistics {
+      background: #fff;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 1000px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+    }
+    .statistics div h3 { margin: 0; color: #4CAF50; font-size: 24px; }
+    .statistics div p { margin: 5px 0 0 0; font-size: 16px; }
+
+    .articles-section {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .articles-section h3 { color: #4CAF50; }
+    .article-card {
+      background: #f8f8f8;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">وظيفتك</a>
+</header>
+
+<div class="statistics">
+  <div>
+    <h3>12,430</h3>
+    <p>إجمالي الوظائف المتاحة</p>
+  </div>
+  <div>
+    <h3>1,200</h3>
+    <p>إجمالي الشركات المشتركة</p>
+  </div>
+</div>
+
+<div class="company-profile">
+  <div class="company-header">
+    <img src="company-logo.png" alt="شعار الشركة">
+    <h2>شركة ABC</h2>
+    <button class="follow-btn">متابعة الشركة</button>
+  </div>
+
+  <div class="company-info">
+    <p>وصف قصير عن الشركة، ثقافتها، ورسالتها.</p>
+    <p>الموقع: القاهرة، مصر</p>
+    <p>عدد الوظائف الحالية: 5</p>
+  </div>
+
+  <div class="filter-search">
+    <input type="text" placeholder="بحث ذكي عن الوظائف">
+    <select>
+      <option>المدينة</option>
+      <option>القاهرة</option>
+      <option>الإسكندرية</option>
+    </select>
+    <select>
+      <option>الراتب</option>
+      <option>أقل من 5000</option>
+      <option>5000-10000</option>
+      <option>أكثر من 10000</option>
+    </select>
+    <select>
+      <option>الخبرة</option>
+      <option>بدون خبرة</option>
+      <option>سنة</option>
+      <option>2-5 سنوات</option>
+      <option>أكثر من 5 سنوات</option>
+    </select>
+    <select>
+      <option>نوع الوظيفة</option>
+      <option>دوام كامل</option>
+      <option>دوام جزئي</option>
+      <option>عن بعد</option>
+    </select>
+  </div>
+
+  <div class="jobs-section">
+    <div class="job-card">
+      <span>مبرمج ويب - دوام كامل</span>
+      <button>قدّم الآن</button>
+    </div>
+    <div class="job-card">
+      <span>مصمم جرافيك - دوام جزئي</span>
+      <button>قدّم الآن</button>
+    </div>
+    <div class="job-card">
+      <span>مسوق إلكتروني - عن بعد</span>
+      <button>قدّم الآن</button>
+    </div>
+  </div>
+</div>
+
+<div class="articles-section">
+  <h3>مقالات ونصائح وظيفية</h3>
+  <div class="article-card">كيفية كتابة CV احترافي</div>
+  <div class="article-card">الاستعداد للمقابلات الوظيفية</div>
+  <div class="article-card">تطوير المهارات لزيادة فرص العمل</div>
+</div>
+
+<footer>
+  <p>© 2025 موقع وظيفتك - جميع الحقوق محفوظة</p>
+  <p>للتواصل: 01068187197</p>
+</footer>
+
+<script>
+  // مثال: البحث الذكي في الوظائف
+  const searchInput = document.querySelector('.filter-search input');
+  const jobs = document.querySelectorAll('.job-card');
+
+  searchInput.addEventListener('keyup', () => {
+    const value = searchInput.value.toLowerCase();
+    jobs.forEach(job => {
+      if (job.innerText.toLowerCase().includes(value)) {
+        job.style.display = "flex";
+      } else {
+        job.style.display = "none";
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>GoJobs — NextGen Job Portal</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --primary:#0d6efd; --accent:#ff6b6b; --bg:#f4f7fb; --card:#fff;
+    --muted:#6c757d; --success:#28a745; --glass: rgba(255,255,255,0.6);
+  }
+  [data-theme="dark"]{
+    --bg:#0b0d11; --card:#0f1419; --muted:#9aa4b2; --glass: rgba(255,255,255,0.04);
+    color: #e6eef8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter, Tahoma, Arial, sans-serif;background:var(--bg);color:inherit;transition:background .2s}
+  header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(90deg,var(--primary),#2b8cff);color:white;position:sticky;top:0;z-index:50}
+  .brand{display:flex;gap:12px;align-items:center;cursor:pointer}
+  .brand img{width:36px;height:36px;border-radius:8px}
+  .brand h1{margin:0;font-size:18px}
+  .controls{display:flex;gap:8px;align-items:center}
+  .btn{background:var(--card);border:none;padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+  .btn.primary{background:rgba(255,255,255,0.14);color:white}
+  .btn.ghost{background:transparent;color:white;border:1px solid rgba(255,255,255,0.12)}
+  main{max-width:1200px;margin:22px auto;padding:0 16px}
+  /* hero / search */
+  .hero{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:center;margin-bottom:18px}
+  .hero-card{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+  .title{font-size:22px;margin:0 0 6px}
+  .subtitle{color:var(--muted);margin:0 0 12px}
+  .search-row{display:flex;gap:8px}
+  .input,select{padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);flex:1}
+  .search-btn{background:var(--primary);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+  /* slider */
+  .slider{position:relative;border-radius:12px;overflow:hidden;height:180px}
+  .slides{display:flex;transition:transform .6s ease}
+  .slides img{width:100%;height:180px;object-fit:cover;display:block}
+  .slider .dots{position:absolute;left:12px;bottom:10px;display:flex;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.6);cursor:pointer}
+  .dot.active{background:var(--primary)}
+  /* layout */
+  .layout{display:grid;grid-template-columns:1fr 340px;gap:18px}
+  /* jobs */
+  .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 8px 20px rgba(2,6,23,0.06);display:flex;flex-direction:column;gap:8px}
+  .job-head{display:flex;gap:12px;align-items:center}
+  .logo{width:64px;height:64px;border-radius:12px;flex-shrink:0;object-fit:contain;background:var(--glass);display:flex;align-items:center;justify-content:center}
+  .job-title{font-weight:700;margin:0}
+  .job-company{color:var(--muted);margin:0;font-size:13px}
+  .chip{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(0,0,0,0.04);font-size:13px}
+  .job-desc{flex:1;color:var(--muted);font-size:13px}
+  .job-actions{display:flex;gap:8px;align-items:center}
+  .fav{background:transparent;border:1px dashed rgba(0,0,0,0.08);padding:8px;border-radius:8px;cursor:pointer}
+  /* sidebar */
+  aside .panel{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 8px 20px rgba(2,6,23,0.06)}
+  .small{font-size:13px;color:var(--muted)}
+  .filters{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .pager{display:flex;gap:8px;align-items:center;justify-content:center;padding:14px}
+  .pagebtn{padding:8px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);cursor:pointer}
+  /* modal */
+  .modal-back{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:200}
+  .modal{width:480px;background:var(--card);padding:18px;border-radius:12px}
+  /* profile / cv */
+  .profile{display:flex;gap:12px;align-items:center}
+  .avatar{width:72px;height:72px;border-radius:12px;background:var(--glass)}
+  .navtabs{display:flex;gap:8px;margin:14px 0}
+  .tab{padding:8px 12px;border-radius:8px;background:rgba(0,0,0,0.03);cursor:pointer}
+  /* responsive */
+  @media(max-width:920px){.hero{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.slider{height:140px}.slides img{height:140px}}
+  @media(max-width:560px){header{padding:12px} .brand h1{display:none} .slides img{height:120px}}
+</style>
+</head>
+<body data-theme="light">
+<header>
+  <div class="brand" onclick="goHome()">
+    <img src="https://images.unsplash.com/photo-1532074205216-d0e1f6b10f0a?q=80&w=200&auto=format&fit=crop" alt="logo">
+    <h1>GoJobs</h1>
+  </div>
+  <div class="controls">
+    <button class="btn" onclick="toggleTheme()">🌙</button>
+    <select id="langSel" onchange="setLang(this.value)">
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+    </select>
+    <button class="btn ghost" id="favBtn" onclick="showFavorites()">❤ Saved</button>
+    <button class="btn" id="loginBtn" onclick="openAuth('login')">Login</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-card">
+      <h2 class="title" data-i18n="find_job">Find your next job faster</h2>
+      <p class="subtitle" data-i18n="subtitle">Smart recommendations — tailored for your CV</p>
+      <div class="search-row" style="margin-top:12px">
+        <input class="input" id="q" placeholder="Job title, company, keyword..." onkeydown="if(event.key==='Enter') doSearch()">
+        <select id="filterCategory"><option value="">All categories</option></select>
+        <button class="search-btn" onclick="doSearch()">Search</button>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <div class="small">Recommended:</div>
+        <div class="chip">Remote</div><div class="chip">Mid-level</div><div class="chip">Full-time</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-card">
+        <div class="slider" id="slider">
+          <div class="slides" id="slides"></div>
+          <div class="dots" id="dots" style="position:relative"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center;justify-content:space-between">
+          <div class="small" data-i18n="new_jobs">New jobs near you</div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" onclick="prevSlide()">‹</button>
+            <button class="btn" onclick="nextSlide()">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAYOUT -->
+  <section class="layout" style="margin-top:16px">
+    <!-- JOBS GRID -->
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h3 data-i18n="jobs">Jobs</h3>
+        <div class="small">Showing <span id="count">0</span> jobs</div>
+      </div>
+
+      <div class="jobs" id="jobs"></div>
+
+      <div class="pager" id="pager"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside>
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="small">Signed in as</div>
+            <div id="userName" style="font-weight:700">Guest</div>
+          </div>
+          <div><button class="btn" onclick="openAuth('profile')">Profile</button></div>
+        </div>
+
+        <div class="filters">
+          <label class="small" data-i18n="filter_by_cat">Category</label>
+          <select id="sideCategory" onchange="applyFilters()"><option value="">All</option></select>
+
+          <label class="small" style="margin-top:6px">Country</label>
+          <select id="sideCountry" onchange="applyFilters()"><option value="">All</option>
+            <option>Egypt</option><option>UAE</option><option>Saudi Arabia</option><option>Remote</option>
+          </select>
+
+          <label class="small" style="margin-top:6px">Experience</label>
+          <select id="sideExp" onchange="applyFilters()"><option value="">Any</option><option>Junior</option><option>Mid</option><option>Senior</option></select>
+
+          <label class="small" style="margin-top:6px">Work type</label>
+          <select id="sideType" onchange="applyFilters()"><option value="">All</option><option>Full-time</option><option>Part-time</option><option>Contract</option></select>
+
+          <button class="btn" style="margin-top:10px" onclick="resetFilters()">Reset</button>
+        </div>
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="panel" style="margin-top:10px">
+        <div class="small">Quick CV Builder</div>
+        <div style="margin-top:8px">
+          <button class="btn" onclick="openCV()">Open CV Builder</button>
+        </div>
+        <div style="margin-top:10px" class="small">Smart Assistant</div>
+        <div style="margin-top:8px">
+          <button class="btn ghost" onclick="openAssistant()">Ask Assistant</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<!-- modal area -->
+<div id="modalRoot"></div>
+
+<script>
+/* ---------- i18n simple ---------- */
+const i18n = {
+  en:{
+    find_job:"Find your next job faster",
+    subtitle:"Smart recommendations — tailored for your CV",
+    new_jobs:"New jobs near you",
+    jobs:"Jobs",
+    filter_by_cat:"Category"
+  },
+  ar:{
+    find_job:"اعثر على وظيفتك القادمة أسرع",
+    subtitle:"توصيات ذكية متوافقة مع سيرتك الذاتية",
+    new_jobs:"وظائف جديدة بالقرب منك",
+    jobs:"الوظائف",
+    filter_by_cat:"التصنيف"
+  }
+};
+let LANG = 'en';
+function setLang(l){
+  LANG=l;
+  document.documentElement.lang = l;
+  document.body.dir = (l==='ar') ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    el.textContent = i18n[l][key] || i18n['en'][key] || key;
+  });
+  document.getElementById('langSel').value = l;
+  renderJobs();
+}
+
+/* ---------- theme ---------- */
+function toggleTheme(){
+  const root = document.body;
+  const isDark = root.getAttribute('data-theme')==='dark';
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+}
+
+/* ---------- slider ---------- */
+const sliderImgs = [
+  "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1400&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1522881451255-f59ad836fdfb?q=80&w=1400&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1508385082359-f2f6d4fdf2d7?q=80&w=1400&auto=format&fit=crop"
+];
+const slidesEl = document.getElementById('slides'), dotsEl=document.getElementById('dots');
+sliderImgs.forEach((u,i)=>{
+  const img=document.createElement('img'); img.src=u; slidesEl.appendChild(img);
+  const d=document.createElement('div'); d.className='dot'; d.onclick=()=>showSlide(i); dotsEl.appendChild(d);
+});
+let slideIndex=0, slideTimer;
+function showSlide(i){
+  const total = sliderImgs.length;
+  slideIndex = ((i%total)+total)%total;
+  slidesEl.style.transform = `translateX(-${slideIndex*100}%)`;
+  dotsEl.querySelectorAll('.dot').forEach((d,idx)=>d.classList.toggle('active', idx===slideIndex));
+  clearTimeout(slideTimer); slideTimer = setTimeout(()=>showSlide(slideIndex+1),4500);
+}
+function nextSlide(){ showSlide(slideIndex+1) }
+function prevSlide(){ showSlide(slideIndex-1) }
+showSlide(0);
+
+/* ---------- DATA: generate 1200 jobs ---------- */
+const categories = [
+  {id:'it',name:{en:'IT',ar:'تكنولوجيا'}},
+  {id:'sales',name:{en:'Sales',ar:'مبيعات'}},
+  {id:'marketing',name:{en:'Marketing',ar:'تسويق'}},
+  {id:'admin',name:{en:'Admin',ar:'إدارة'}},
+  {id:'design',name:{en:'Design',ar:'تصميم'}}
+];
+const logos = {
+  it:"https://img.icons8.com/color/96/000000/laptop.png",
+  sales:"https://img.icons8.com/color/96/000000/sales-performance.png",
+  marketing:"https://img.icons8.com/color/96/000000/marketing.png",
+  admin:"https://img.icons8.com/color/96/000000/administrator-male.png",
+  design:"https://img.icons8.com/color/96/000000/design.png"
+};
+
+const countries = ['Egypt','UAE','Saudi Arabia','Remote','KSA','Qatar','Jordan'];
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+
+let JOBS = [];
+for(let i=1;i<=1200;i++){
+  const cat = categories[i % categories.length];
+  JOBS.push({
+    id:'job_'+i,
+    title: `${cat.name.en} Specialist ${i}`,
+    title_ar: `${cat.name.ar} - وظيفة ${i}`,
+    company: `Company ${Math.ceil(i/3)}`,
+    logo: logos[cat.id],
+    category: cat.id,
+    exp: ['Junior','Mid','Senior'][i%3],
+    type: ['Full-time','Part-time','Contract'][i%3],
+    country: countries[i % countries.length],
+    salary: `${rand(400,5000)} USD`,
+    desc: `This is a great role in ${cat.name.en}. You will work on exciting projects. (#${i})`,
+    desc_ar: `هذه وظيفة ممتازة في مجال ${cat.name.ar}. ستعمل على مشاريع رائعة. (#${i})`,
+    posted: Date.now() - rand(0,30)*24*3600*1000
+  });
+}
+
+/* --------- UI & Pagination & Filters ---------- */
+const PAGE_SIZE = 18;
+let CUR_PAGE = 1;
+let FILTERS = {q:'',category:'',country:'',exp:'',type:''};
+function renderCategoryOptions(){
+  const sel = document.getElementById('filterCategory');
+  const side = document.getElementById('sideCategory');
+  sel.innerHTML = '<option value="">All categories</option>';
+  side.innerHTML = '<option value="">All</option>';
+  categories.forEach(c=>{
+    sel.innerHTML += `<option value="${c.id}">${c.name[LANG]}</option>`;
+    side.innerHTML += `<option value="${c.id}">${c.name[LANG]}</option>`;
+  });
+}
+function applyFilters(){ // read sidebar selects
+  FILTERS.category = document.getElementById('sideCategory').value;
+  FILTERS.country = document.getElementById('sideCountry').value;
+  FILTERS.exp = document.getElementById('sideExp').value;
+  FILTERS.type = document.getElementById('sideType').value;
+  CUR_PAGE = 1;
+  renderJobs();
+}
+function resetFilters(){ document.getElementById('sideCategory').value=''; document.getElementById('sideCountry').value=''; document.getElementById('sideExp').value=''; document.getElementById('sideType').value=''; applyFilters()}
+
+function doSearch(){
+  FILTERS.q = document.getElementById('q').value.trim();
+  FILTERS.category = document.getElementById('filterCategory').value;
+  CUR_PAGE = 1;
+  renderJobs();
+}
+
+function filteredJobs(){
+  return JOBS.filter(j=>{
+    if(FILTERS.q){
+      const q = FILTERS.q.toLowerCase();
+      if(!(j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q) || j.desc.toLowerCase().includes(q))) return false;
+    }
+    if(FILTERS.category && j.category !== FILTERS.category) return false;
+    if(FILTERS.country && j.country !== FILTERS.country) return false;
+    if(FILTERS.exp && j.exp !== FILTERS.exp) return false;
+    if(FILTERS.type && j.type !== FILTERS.type) return false;
+    return true;
+  });
+}
+
+function renderJobs(){
+  renderCategoryOptions();
+  const all = filteredJobs();
+  const count = all.length;
+  document.getElementById('count').textContent = count;
+
+  const start = (CUR_PAGE-1)*PAGE_SIZE;
+  const pageJobs = all.slice(start, start+PAGE_SIZE);
+  const container = document.getElementById('jobs');
+  container.innerHTML='';
+  pageJobs.forEach(j=>{
+    const card = document.createElement('div'); card.className='card';
+    card.innerHTML = `
+      <div class="job-head">
+        <div class="logo"><img src="${j.logo}" style="width:56px;height:56px;border-radius:8px"></div>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="job-title">${LANG==='en'?j.title:j.title_ar}</div>
+              <div class="job-company">${j.company} • ${j.country}</div>
+            </div>
+            <div><div class="chip">${j.type}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="job-desc">${LANG==='en'?j.desc:j.desc_ar}</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px" class="job-actions">
+        <button class="btn primary" onclick="openApply('${j.id}')">${LANG==='en'?'Apply':'قدّم'}</button>
+        <button class="fav" onclick="toggleFav('${j.id}', this)">${isFav(j.id)?'★':'☆'}</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  // pager
+  const pager = document.getElementById('pager'); pager.innerHTML='';
+  const totalPages = Math.ceil(count/PAGE_SIZE) || 1;
+  const left = document.createElement('div'); left.className='pagebtn'; left.textContent='‹'; left.onclick=()=>{ if(CUR_PAGE>1){CUR_PAGE--;renderJobs()} };
+  const right = document.createElement('div'); right.className='pagebtn'; right.textContent='›'; right.onclick=()=>{ if(CUR_PAGE<totalPages){CUR_PAGE++;renderJobs()} };
+  pager.appendChild(left);
+  for(let p=1;p<=Math.min(7,totalPages);p++){
+    const btn=document.createElement('div'); btn.className='pagebtn'; btn.textContent=p; btn.style.fontWeight=(p===CUR_PAGE?'700':'400');
+    btn.onclick=(()=>{const pp=p; return ()=>{CUR_PAGE=pp;renderJobs()}})();
+    pager.appendChild(btn);
+  }
+  pager.appendChild(right);
+}
+
+/* ---------- favorites (localStorage) ---------- */
+function getFavs(){ return JSON.parse(localStorage.getItem('gj_favs')||'[]') }
+function isFav(id){ return getFavs().includes(id) }
+function toggleFav(id, el){
+  const favs = getFavs();
+  const idx = favs.indexOf(id);
+  if(idx===-1) favs.push(id); else favs.splice(idx,1);
+  localStorage.setItem('gj_favs', JSON.stringify(favs));
+  if(el) el.textContent = (idx===-1)?'★':'☆';
+}
+
+/* ---------- apply modal and saved applications ---------- */
+function openApply(jobId){
+  const job = JOBS.find(j=>j.id===jobId);
+  showModal(`
+    <div style="display:flex;gap:12px">
+      <div style="flex:1">
+        <h3>${LANG==='en'?job.title:job.title_ar}</h3>
+        <div class="small">${job.company} • ${job.country}</div>
+        <p style="margin-top:8px">${LANG==='en'?job.desc:job.desc_ar}</p>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="closeModal()">${LANG==='en'?'Cancel':'إلغاء'}</button>
+      <button class="btn primary" onclick="confirmApply('${jobId}')">${LANG==='en'?'Confirm Apply':'تأكيد التقديم'}</button>
+    </div>
+  `, 520);
+}
+function confirmApply(jobId){
+  const apps = JSON.parse(localStorage.getItem('gj_apps')||'[]');
+  apps.push({jobId, date: Date.now(), user: currentUser()?currentUser().email:'guest'});
+  localStorage.setItem('gj_apps', JSON.stringify(apps));
+  closeModal();
+  alert(LANG==='en'?'Application submitted!':'تم إرسال طلب التقديم!');
+}
+
+/* ---------- modal helpers ---------- */
+function showModal(html,width=600){
+  const root = document.getElementById('modalRoot');
+  root.innerHTML = `<div class="modal-back" onclick="if(event.target.classList.contains('modal-back')) closeModal()">
+    <div class="modal" style="width:${width}px">${html}</div>
+  </div>`;
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML='' }
+
+/* ---------- auth (simple local) ---------- */
+function openAuth(mode='login'){
+  if(mode==='profile'){
+    openProfile();
+    return;
+  }
+  showModal(`
+    <h3>${mode==='login'?(LANG==='en'?'Login':'تسجيل الدخول'):(LANG==='en'?'Sign Up':'إنشاء حساب')}</h3>
+    <div style="margin-top:10px">
+      <input id="auth_email" placeholder="Email" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd"><br><br>
+      <input id="auth_pass" placeholder="Password" type="password" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ddd"><br><br>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn primary" onclick="doAuth('${mode}')">${LANG==='en'?'Submit':'إرسال'}</button>
+      </div>
+    </div>
+  `,420);
+}
+function doAuth(mode){
+  const email = document.getElementById('auth_email').value;
+  const pass = document.getElementById('auth_pass').value;
+  if(!email||!pass){ alert(LANG==='en'?'Enter credentials':'أدخل البيانات'); return; }
+  const users = JSON.parse(localStorage.getItem('gj_users')||'[]');
+  if(mode==='login'){
+    const u = users.find(x=>x.email===email && x.pass===pass);
+    if(u){ localStorage.setItem('gj_user', JSON.stringify(u)); closeModal(); updateUserUI(); alert(LANG==='en'?'Welcome back!':'مرحبا'); } else { alert(LANG==='en'?'Invalid':'بيانات غير صحيحة') }
+  } else {
+    users.push({email,pass,name:email.split('@')[0]});
+    localStorage.setItem('gj_users', JSON.stringify(users)); localStorage.setItem('gj_user', JSON.stringify(users[users.length-1]));
+    closeModal(); updateUserUI(); alert(LANG==='en'?'Account created':'تم إنشاء الحساب');
+  }
+}
+function currentUser(){ return JSON.parse(localStorage.getItem('gj_user')||'null') }
+function updateUserUI(){
+  const u = currentUser();
+  document.getElementById('userName').textContent = u?u.name:'Guest';
+  document.getElementById('loginBtn').textContent = u? (LANG==='en'?'Logout':'تسجيل الخروج') : (LANG==='en'?'Login':'تسجيل الدخول');
+  document.getElementById('loginBtn').onclick = u?(()=>{ localStorage.removeItem('gj_user'); updateUserUI(); alert(LANG==='en'?'Logged out':'تم الخروج') }) : (()=>openAuth('login'));
+}
+function openProfile(){
+  const u = currentUser();
+  if(!u){ openAuth('login'); return; }
+  const favs = getFavs().map(id=>JOBS.find(j=>j.id===id)).filter(Boolean);
+  const apps = JSON.parse(localStorage.getItem('gj_apps')||'[]').filter(a=>a.user===u.email).map(a=>JOBS.find(j=>j.id===a.jobId)).filter(Boolean);
+  showModal(`
+    <h3>${u.name}</h3>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+      <div class="avatar"></div>
+      <div>
+        <div class="small">Email</div>
+        <div style="font-weight:700">${u.email}</div>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="small">Saved Jobs</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        ${favs.map(f=>`<div class="chip">${LANG==='en'?f.title:f.title_ar}</div>`).join('')}
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="small">Applied</div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+        ${apps.map(a=>`<div class="small">${LANG==='en'?a.title:a.title_ar} • ${a.company}</div>`).join('')}
+      </div>
+    </div>
+    <div style="margin-top:10px;display:flex;justify-content:flex-end"><button class="btn" onclick="closeModal()">Close</button></div>
+  `,520);
+}
+
+/* ---------- CV Builder (4 steps) ---------- */
+function openCV(){
+  showModal(`
+    <h3>${LANG==='en'?'CV Builder':'منشئ السيرة'}</h3>
+    <div style="margin-top:10px">
+      <div id="cvSteps">
+        <div class="cv-step" style="display:block">
+          <label>${LANG==='en'?'Target job':'الوظيفة المستهدفة'}</label><input id="cv_job" style="width:100%;padding:8px;margin-top:6px">
+        </div>
+        <div class="cv-step" style="display:none">
+          <label>${LANG==='en'?'Personal info':'المعلومات الشخصية'}</label><input id="cv_name" placeholder="${LANG==='en'?'Full name':'الاسم الكامل'}" style="width:100%;padding:8px;margin-top:6px"><input id="cv_email" placeholder="Email" style="width:100%;padding:8px;margin-top:6px">
+        </div>
+        <div class="cv-step" style="display:none">
+          <label>${LANG==='en'?'Experience':'الخبرات'}</label><textarea id="cv_exp" style="width:100%;height:90px;padding:8px;margin-top:6px"></textarea>
+        </div>
+        <div class="cv-step" style="display:none">
+          <label>${LANG==='en'?'Education':'التعليم'}</label><input id="cv_edu" style="width:100%;padding:8px;margin-top:6px">
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn primary" onclick="cvNext()">${LANG==='en'?'Next':'التالي'}</button>
+      </div>
+    </div>
+  `,640);
+  cvStepIndex=0; updateCvStep();
+}
+let cvStepIndex=0;
+function updateCvStep(){
+  const steps = document.querySelectorAll('.cv-step');
+  steps.forEach((s,i)=>s.style.display = (i===cvStepIndex)?'block':'none');
+}
+function cvNext(){
+  const steps = document.querySelectorAll('.cv-step');
+  if(cvStepIndex < steps.length-1){ cvStepIndex++; updateCvStep(); return; }
+  // finish
+  const data = {
+    job: document.getElementById('cv_job').value,
+    name: document.getElementById('cv_name').value,
+    email: document.getElementById('cv_email').value,
+    exp: document.getElementById('cv_exp').value,
+    edu: document.getElementById('cv_edu').value
+  };
+  localStorage.setItem('gj_cv', JSON.stringify(data));
+  closeModal();
+  alert(LANG==='en'?'CV saved locally':'تم حفظ السيرة');  
+}
+
+/* ---------- Assistant (simple recommender) ---------- */
+function openAssistant(){
+  const cv = JSON.parse(localStorage.getItem('gj_cv')||'null');
+  let html;
+  if(!cv){ html = `<p>${LANG==='en'?'Upload or create your CV to get recommendations.':'أنشئ سيرتك أولاً للحصول على توصيات'}</p><div style="display:flex;justify-content:flex-end"><button class="btn" onclick="openCV()">Open CV</button></div>`;}
+  else{
+    // simple match: recommend jobs containing some word from job target
+    const q = (cv.job||'').split(' ')[0].toLowerCase();
+    const rec = JOBS.filter(j=> j.title.toLowerCase().includes(q)).slice(0,5);
+    html = `<p>${LANG==='en'?'Recommendations based on your CV':'توصيات مبنية على سيرتك'}</p><div style="display:flex;flex-direction:column;gap:8px">${rec.map(r=>`<div class="chip">${LANG==='en'?r.title:r.title_ar} • ${r.company}</div>`).join('')}</div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" onclick="closeModal()">Close</button></div>`;
+  }
+  showModal(html,600);
+}
+
+/* ---------- favorites view ---------- */
+function showFavorites(){
+  const favs = getFavs().map(id=>JOBS.find(j=>j.id===id)).filter(Boolean);
+  if(!favs.length){ alert(LANG==='en'?'No saved jobs':'لا توجد وظائف محفوظة'); return; }
+  showModal(`<h3>${LANG==='en'?'Saved jobs':'الوظائف المحفوظة'}</h3><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">${favs.map(j=>`<div class="chip">${LANG==='en'?j.title:j.title_ar} • ${j.company}</div>`).join('')}</div><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" onclick="closeModal()">Close</button></div>`,520);
+}
+
+/* ---------- utilities ---------- */
+function goHome(){ window.scrollTo({top:0,behavior:'smooth'}) }
+function init(){
+  renderJobs();
+  updateUserUI();
+  setLang(LANG);
+}
+init();
+</script>
+</body>
+</html>

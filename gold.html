@@ -1,0 +1,147 @@
+<section class="pricing">
+  <h2>💼 اختر الباقة المناسبة لك الآن</h2>
+  <p class="subtitle">الدفع متاح عبر فودافون كاش أو تحويل بنكي</p>
+
+  <div class="plans">
+
+    <!-- برونزية -->
+    <div class="plan bronze">
+      <h3>🥉 برونزية</h3>
+      <p class="price">50 جنيه</p>
+      <p>✅ إعلان واحد فقط</p>
+      <p>⏳ فترة محدودة</p>
+      <a href="https://wa.me/201068187197" class="btn bronze-btn">اختر الباقة</a>
+    </div>
+
+    <!-- فضية (الأكثر شيوعًا) -->
+    <div class="plan silver popular">
+      <div class="badge">⭐ الأكثر شيوعًا</div>
+      <h3>🥈 فضية</h3>
+      <p class="price">600 جنيه / شهر</p>
+      <p>✅ إعلانات غير محدودة</p>
+      <p>⏳ اشتراك شهري</p>
+      <a href="https://wa.me/201068187197" class="btn silver-btn">اختر الباقة</a>
+    </div>
+
+    <!-- بلاتينية -->
+    <div class="plan platinum">
+      <h3>💎 بلاتينية</h3>
+      <p class="price">2500 جنيه / 6 شهور</p>
+      <p>✅ إعلانات غير محدودة</p>
+      <p>⏳ اشتراك 6 شهور</p>
+      <a href="https://wa.me/201068187197" class="btn platinum-btn">اختر الباقة</a>
+    </div>
+
+    <!-- ماسية -->
+    <div class="plan diamond">
+      <h3>🔷 ماسية</h3>
+      <p class="price">5000 جنيه / سنوي</p>
+      <p>✅ إعلانات غير محدودة</p>
+      <p>⏳ اشتراك سنوي</p>
+      <a href="https://wa.me/201068187197" class="btn diamond-btn">اختر الباقة</a>
+    </div>
+
+    <!-- ذهبية -->
+    <div class="plan gold">
+      <h3>🥇 ذهبية</h3>
+      <p class="price">12000 جنيه / مدى الحياة</p>
+      <p>✅ إعلانات غير محدودة</p>
+      <p>♾️ مدى الحياة</p>
+      <a href="https://wa.me/201068187197" class="btn gold-btn">اختر الباقة</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .pricing {
+    text-align: center;
+    padding: 50px 20px;
+    background: #f5f5f5;
+  }
+  .pricing h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  .subtitle {
+    font-size: 18px;
+    color: #777;
+    margin-bottom: 40px;
+  }
+  .plans {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+  .plan {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 250px;
+    transition: transform 0.3s;
+    position: relative;
+  }
+  .plan:hover {
+    transform: scale(1.05);
+  }
+  .plan h3 {
+    margin-bottom: 15px;
+    font-size: 22px;
+  }
+  .plan .price {
+    font-size: 22px;
+    margin: 10px 0;
+    font-weight: bold;
+    color: #333;
+  }
+  .plan p {
+    margin: 6px 0;
+    font-size: 16px;
+    color: #555;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  /* شارة الأكثر شيوعًا */
+  .badge {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: #ff9800;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  /* ألوان الأعمدة */
+  .bronze { border-top: 8px solid #cd7f32; }
+  .silver { border-top: 8px solid #c0c0c0; }
+  .platinum { border-top: 8px solid #708090; }
+  .diamond { border-top: 8px solid #00bfff; }
+  .gold {
+    border-top: 8px solid #ffd700;
+    background: linear-gradient(135deg, #fff8dc, #ffeb99);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+  }
+
+  /* ألوان الأزرار */
+  .bronze-btn { background: #cd7f32; color: white; }
+  .silver-btn { background: #c0c0c0; color: #333; }
+  .platinum-btn { background: #708090; color: white; }
+  .diamond-btn { background: #00bfff; color: white; }
+  .gold-btn { background: #e6b800; color: #333; }
+
+  .btn:hover { opacity: 0.85; }
+</style>

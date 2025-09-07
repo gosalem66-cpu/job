@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تقديم على وظيفة</title>
+  <style>
+    body { font-family: Tahoma; background:#f9f9f9; padding:20px; direction:rtl; }
+    form { background:#fff; padding:20px; border-radius:12px; max-width:600px; margin:auto; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+    input, select, textarea { width:100%; padding:10px; margin:10px 0; border:1px solid #ccc; border-radius:6px; }
+    button { background:#2c3e50; color:#fff; padding:12px; border:none; border-radius:8px; cursor:pointer; }
+    button:hover { background:#34495e; }
+  </style>
+</head>
+<body>
+  <h1>📄 تقديم على وظيفة</h1>
+  <form>
+    <label>الوظيفة المختارة:</label>
+    <input type="text" id="job" readonly>
+
+    <label>اسمك الكامل*</label>
+    <input type="text" required>
+
+    <label>الشركة التي تريد التقديم عليها*</label>
+    <select required>
+      <option>شركة ABC</option>
+      <option>شركة XYZ</option>
+      <option>شركة البرمجيات الحديثة</option>
+      <option>شركة مطاعم وكافيهات</option>
+    </select>
+
+    <label>البريد الإلكتروني*</label>
+    <input type="email" required>
+
+    <label>رقم الهاتف*</label>
+    <input type="tel" required>
+
+    <label>رسالة / نبذة عنك</label>
+    <textarea rows="4"></textarea>
+
+    <button type="submit">📤 إرسال الطلب</button>
+  </form>
+
+  <script>
+    // التقاط اسم الوظيفة من الصفحة الرئيسية
+    const urlParams = new URLSearchParams(window.location.search);
+    const job = urlParams.get('job');
+    if(job) document.getElementById('job').value = job;
+  </script>
+</body>
+</html>

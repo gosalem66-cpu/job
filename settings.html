@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>إعدادات الموقع</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cairo", Tahoma, sans-serif;
+      background: #f4f4f4;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* الهيدر */
+    header {
+      background: linear-gradient(90deg, #222, #444);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #FFD700;
+      text-decoration: none;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* الاعدادات */
+    .settings-container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .setting {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    select, input[type="color"], input[type="range"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #FFD700;
+      color: #222;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ffc107;
+    }
+  </style>
+</head>
+<body>
+  <!-- الهيدر -->
+  <header>
+    <a href="index.html" class="logo">وظيفتك</a>
+    <nav>
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="jobs.html">🚀 أعلن عن وظيفة</a>
+      <a href="settings.html">⚙️ الإعدادات</a>
+      <a href="logout.html">🚪 تسجيل خروج</a>
+      
+    </nav>
+  </header>
+
+  <!-- الإعدادات -->
+  <div class="settings-container">
+    <h2>⚙️ إعدادات الموقع</h2>
+
+    <div class="setting">
+      <label>اختر خلفية الموقع:</label>
+      <input type="color" id="bgColor" value="#f4f4f4">
+    </div>
+
+    <div class="setting">
+      <label>اختيار اللغة:</label>
+      <select id="language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label>حجم الخط:</label>
+      <input type="range" id="fontSize" min="14" max="24" value="16">
+    </div>
+
+    <div class="setting">
+      <label>الوضع:</label>
+      <select id="theme">
+        <option value="light">فاتح</option>
+        <option value="dark">داكن</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+  </div>
+
+  <script>
+    function saveSettings() {
+      let bgColor = document.getElementById("bgColor").value;
+      let language = document.getElementById("language").value;
+      let fontSize = document.getElementById("fontSize").value;
+      let theme = document.getElementById("theme").value;
+
+      // حفظ في LocalStorage
+      localStorage.setItem("bgColor", bgColor);
+      localStorage.setItem("language", language);
+      localStorage.setItem("fontSize", fontSize);
+      localStorage.setItem("theme", theme);
+
+      applySettings();
+    }
+
+    function applySettings() {
+      let bgColor = localStorage.getItem("bgColor");
+      let fontSize = localStorage.getItem("fontSize");
+      let theme = localStorage.getItem("theme");
+
+      if (bgColor) document.body.style.background = bgColor;
+      if (fontSize) document.body.style.fontSize = fontSize + "px";
+
+      if (theme === "dark") {
+        document.body.style.background = "#222";
+        document.body.style.color = "#eee";
+      } else {
+        document.body.style.color = "#000";
+      }
+    }
+
+    window.onload = applySettings;
+  </script>
+</body>
+</html>

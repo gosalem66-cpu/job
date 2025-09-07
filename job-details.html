@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تفاصيل الوظيفة - وظيفتك</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+      color: #333;
+      direction: rtl;
+    }
+    header {
+      background: #fff;
+      padding: 15px 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header a.logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #4CAF50;
+      text-decoration: none;
+    }
+    nav a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    nav a:hover { color: #4CAF50; }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #4CAF50;
+      margin-bottom: 10px;
+    }
+    .details p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+    button {
+      margin-top: 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #43a047; }
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">وظيفتك</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="categories.html">الأقسام</a>
+    <a href="settings.html">الإعدادات</a>
+    <a href="logout.html">تسجيل خروج</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2 id="jobTitle">اسم الوظيفة</h2>
+  <div class="details">
+    <p><strong>الشركة:</strong> شركة تجريبية XYZ</p>
+    <p><strong>الموقع:</strong> القاهرة - مصر</p>
+    <p><strong>المستوى المطلوب:</strong> خبرة سنتين على الأقل</p>
+    <p><strong>الوصف:</strong> سيتم إضافة وصف تفصيلي لهذه الوظيفة هنا مثل المهام اليومية والمتطلبات.</p>
+    <p><strong>المهارات المطلوبة:</strong> تواصل فعال، التزام، إجادة الكمبيوتر.</p>
+  </div>
+  <button id="applyBtn">📩 قدّم الآن</button>
+</div>
+
+<script>
+  // استخراج اسم الوظيفة من الرابط
+  const urlParams = new URLSearchParams(window.location.search);
+  const job = urlParams.get("job");
+  const jobTitle = document.getElementById("jobTitle");
+  if (job) {
+    jobTitle.textContent = job;
+  }
+
+  // زر التقديم يرسل للصفحة apply.html مع نفس الوظيفة
+  document.getElementById("applyBtn").onclick = () => {
+    window.location.href = `apply.html?job=${encodeURIComponent(job)}`;
+  };
+</script>
+
+</body>
+</html>

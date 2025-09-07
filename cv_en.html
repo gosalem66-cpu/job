@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional CV Builder</title>
+<style>
+  body { font-family: 'Tahoma', sans-serif; margin:0; padding:0; background:#f0f2f5; }
+  .container { max-width:900px; margin:20px auto; background:#fff; padding:25px; border-radius:12px; box-shadow:0 0 20px rgba(0,0,0,0.1);}
+  h1,h2,h3 { text-align:center; color:#333; }
+  input, select, textarea, button { width:100%; padding:10px; margin:5px 0 15px 0; border-radius:6px; border:1px solid #ccc; }
+  button { background:#007bff; color:#fff; border:none; cursor:pointer; transition:0.3s; }
+  button:hover { background:#0056b3; }
+  .progress-container { width:100%; background:#e0e0e0; border-radius:5px; height:20px; margin-bottom:20px; }
+  .progress-bar { width:0%; height:100%; background:#007bff; border-radius:5px; transition:0.3s; }
+  .step { display:none; }
+  .step.active { display:block; }
+  .flex-row { display:flex; gap:10px; flex-wrap:wrap; }
+  .flex-row input { flex:1; }
+  .preview { border:1px solid #ccc; padding:15px; border-radius:10px; margin-top:20px; background:#fafafa; }
+  .preview img { max-width:150px; border-radius:50%; display:block; margin:0 auto 10px auto; }
+  @media(max-width:600px){ .flex-row{flex-direction:column;} }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Professional CV Builder</h1>
+
+<!-- Language Selector -->
+<select id="languageSelector">
+  <option value="en">English</option>
+  <option value="ar">العربية</option>
+</select>
+
+<!-- Progress Bar -->
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- Step 1: Job Target -->
+<div class="step active" id="step1">
+  <h2>Step 1: Job Target</h2>
+  <input type="text" id="targetJob" placeholder="Desired Job Title *">
+  <input type="text" id="jobLevel" placeholder="Professional Level *">
+  <input type="text" id="jobCountry" placeholder="Job Country *">
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<!-- Step 2: Personal Info -->
+<div class="step" id="step2">
+  <h2>Step 2: Personal Information</h2>
+  <input type="text" id="firstName" placeholder="First Name *">
+  <input type="text" id="lastName" placeholder="Last Name *">
+  <input type="date" id="birthDate" placeholder="Date of Birth">
+  <input type="email" id="email" placeholder="Email *">
+  <input type="text" id="phone" placeholder="Phone *">
+  <label>Upload Photo</label>
+  <input type="file" id="photoInput" accept="image/*">
+  <button onclick="prevStep()">Back</button>
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<!-- Step 3: Experience -->
+<div class="step" id="step3">
+  <h2>Step 3: Experience</h2>
+  <div id="experiencesContainer">
+    <div class="experienceItem flex-row">
+      <input type="text" placeholder="Job Title" class="expTitle">
+      <input type="text" placeholder="Company" class="expCompany">
+      <input type="text" placeholder="Duration" class="expDuration">
+    </div>
+  </div>
+  <button type="button" onclick="addExperience()">Add Experience</button>
+  <button onclick="prevStep()">Back</button>
+  <button onclick="nextStep()">Next</button>
+</div>
+
+<!-- Step 4: Education & Preview -->
+<div class="step" id="step4">
+  <h2>Step 4: Education</h2>
+  <input type="text" id="eduLevel" placeholder="Education Level *">
+  <input type="text" id="eduSchool" placeholder="University/School *">
+  <input type="text" id="eduMajor" placeholder="Major/Field *">
+  <input type="month" id="gradDate" placeholder="Graduation Date">
+  <button onclick="prevStep()">Back</button>
+  <button onclick="saveCV()">Finish & Save CV</button>
+
+  <div class="preview" id="cvPreview">
+    <h2>CV Preview</h2>
+    <img id="previewPhoto" src="" alt="Photo">
+    <p id="previewName"></p>
+    <p id="previewEmail"></p>
+    <p id="previewPhone"></p>
+    <p id="previewJob"></p>
+    <p id="previewEdu"></p>
+    <div id="previewExperiences"></div>
+  </div>
+</div>
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 4;
+const progressBar = document.getElementById('progressBar');
+
+function showStep(step){
+  for(let i=1;i<=totalSteps;i++){
+    document.getElementById('step'+i).classList.remove('active');
+  }
+  document.getElementById('step'+step).classList.add('active');
+  progressBar.style.width = ((step-1)/(totalSteps-1))*100 + '%';
+}
+
+function nextStep(){ if(currentStep<totalSteps){ currentStep++; showStep(currentStep); } }
+function prevStep(){ if(currentStep>1){ currentStep--; showStep(currentStep); } }
+
+// Photo Preview
+document.getElementById('photoInput').addEventListener('change', e=>{
+  const file = e.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = ()=>{ document.getElementById('previewPhoto').src = reader.result; }
+    reader.readAsDataURL(file);
+  }
+});
+
+// Experience Add
+function addExperience(){
+  const container = document.getElementById('experiencesContainer');
+  const div = document.createElement('div');
+  div.className='experienceItem flex-row';
+  div.innerHTML=`<input type="text" placeholder="Job Title" class="expTitle">
+                 <input type="text" placeholder="Company" class="expCompany">
+                 <input type="text" placeholder="Duration" class="expDuration">`;
+  container.appendChild(div);
+}
+
+// Save CV
+function saveCV(){
+  const data={
+    firstName:document.getElementById('firstName').value,
+    lastName:document.getElementById('lastName').value,
+    email:document.getElementById('email').value,
+    phone:document.getElementById('phone').value,
+    photo:document.getElementById('previewPhoto').src,
+    jobTitle:document.getElementById('targetJob').value,
+    jobLevel:document.getElementById('jobLevel').value,
+    jobCountry:document.getElementById('jobCountry').value,
+    eduLevel:document.getElementById('eduLevel').value,
+    eduSchool:document.getElementById('eduSchool').value,
+    eduMajor:document.getElementById('eduMajor').value,
+    gradDate:document.getElementById('gradDate').value,
+    experiences:[]
+  };
+  document.querySelectorAll('.experienceItem').forEach(exp=>{
+    data.experiences.push({
+      title: exp.querySelector('.expTitle').value,
+      company: exp.querySelector('.expCompany').value,
+      duration: exp.querySelector('.expDuration').value
+    });
+  });
+  localStorage.setItem('cvData', JSON.stringify(data));
+  renderPreview(data);
+  alert('CV successfully saved ✅');
+}
+
+// Render Preview
+function renderPreview(data){
+  document.getElementById('previewName').innerText = data.firstName + ' ' + data.lastName;
+  document.getElementById('previewEmail').innerText = data.email;
+  document.getElementById('previewPhone').innerText = data.phone;
+  document.getElementById('previewJob').innerText = data.jobTitle + ' - ' + data.jobLevel + ' (' + data.jobCountry + ')';
+  document.getElementById('previewEdu').innerText = data.eduLevel + ', ' + data.eduSchool + ' - ' + data.eduMajor + ' (' + data.gradDate + ')';
+  const expDiv = document.getElementById('previewExperiences');
+  expDiv.innerHTML='<h3>Experiences</h3>';
+  data.experiences.forEach(e=>{
+    expDiv.innerHTML += `<p>${e.title} - ${e.company} (${e.duration})</p>`;
+  });
+}
+
+// Load saved CV
+window.addEventListener('load', ()=>{
+  const saved = localStorage.getItem('cvData');
+  if(saved) renderPreview(JSON.parse(saved));
+});
+</script>
+</body>
+</html>

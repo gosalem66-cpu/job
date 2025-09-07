@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>وظائف كول سنتر</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Cairo", Tahoma, sans-serif;
+      background: #f9f9f9;
+    }
+
+    /* الهيدر */
+    header {
+      background: linear-gradient(90deg, #222, #444);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #FFD700;
+      text-decoration: none;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* الكروت */
+    .jobs-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 0 15px;
+    }
+    .job-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    .job-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .job-company {
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .job-details {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+    .apply-btn {
+      display: inline-block;
+      padding: 10px 15px;
+      background: #FFD700;
+      color: #222;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .apply-btn:hover {
+      background: #ffc107;
+    }
+  </style>
+</head>
+<body>
+  <!-- الهيدر -->
+  <header>
+    <a href="index.html" class="logo">وظيفتك</a>
+    <nav>
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="jobs.html">💼 كل الوظائف</a>
+      <a href="account.html">👤 حسابي</a>
+      <a href="settings.html">⚙️ الإعدادات</a>
+      <a href="logout.html">🚪 تسجيل خروج</a>
+    </nav>
+  </header>
+
+  <!-- عنوان -->
+  <section style="text-align:center; padding:40px;">
+    <h2>📞 وظائف كول سنتر</h2>
+    <p>استكشف أحدث وظائف الكول سنتر وتقدم لها بسهولة.</p>
+  </section>
+
+  <!-- الكروت -->
+  <div class="jobs-container">
+    <div class="job-card">
+      <div class="job-title">موظف كول سنتر</div>
+      <div class="job-company">📍 شركة الاتصالات | القاهرة</div>
+      <div class="job-details">💰 الراتب: 5000 ج شهريًا<br>⏰ ساعات العمل: 8 ساعات<br>🎓 الخبرة: بدون خبرة / تدريب متاح</div>
+      <a href="#" class="apply-btn">📩 قدم الآن</a>
+    </div>
+
+    <div class="job-card">
+      <div class="job-title">خدمة عملاء</div>
+      <div class="job-company">📍 بنك مصر | الجيزة</div>
+      <div class="job-details">💰 الراتب: 7000 ج شهريًا<br>⏰ ساعات العمل: 6 ساعات<br>🎓 يشترط لغة إنجليزية جيدة</div>
+      <a href="#" class="apply-btn">📩 قدم الآن</a>
+    </div>
+
+    <div class="job-card">
+      <div class="job-title">كول سنتر - مبيعات</div>
+      <div class="job-company">📍 شركة تسويق | الإسكندرية</div>
+      <div class="job-details">💰 الراتب: 4500 ج + عمولات<br>⏰ ساعات العمل: شيفتات مرنة<br>🎓 يشترط خبرة 1 سنة</div>
+      <a href="#" class="apply-btn">📩 قدم الآن</a>
+    </div>
+  </div>
+</body>
+</html>

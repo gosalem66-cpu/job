@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إنشاء السيرة الذاتية - وظيفتك</title>
+  <style>
+    body {font-family:'Tahoma',sans-serif; margin:0; background:#f9f9f9; color:#333; direction:rtl;}
+    header, footer {background:#4CAF50; color:white; padding:15px 30px; text-align:center;}
+    header a.logo {font-size:26px; font-weight:bold; color:white; text-decoration:none;}
+    nav a {margin:0 15px; color:white; text-decoration:none; font-weight:500;}
+    nav a:hover {text-decoration:underline;}
+    .container {max-width:900px; margin:30px auto; padding:20px; background:white; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+    h2,h3 {color:#4CAF50;}
+    p {line-height:1.6; margin-bottom:15px;}
+    .btn {background:#4CAF50; color:white; border:none; padding:12px 20px; border-radius:8px; cursor:pointer; transition:0.3s; margin:5px;}
+    .btn:hover {background:#43a047;}
+    input, select, textarea {width:100%; padding:10px; margin:10px 0; border-radius:6px; border:1px solid #ccc;}
+    .step {margin:20px 0; padding:15px; background:#f8f8f8; border-radius:10px;}
+    .welcome {font-size:18px; margin-bottom:15px;}
+    img.profile-pic {width:120px; height:120px; border-radius:50%; margin-bottom:15px; object-fit:cover; border:2px solid #4CAF50;}
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">وظيفتك</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="cv_advanced.html">إنشاء السيرة الذاتية</a>
+    <a href="help.html">المساعدة</a>
+    <a href="about.html">عن الموقع</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>أنشئ سيرتك الذاتية في أقل من 5 دقائق</h2>
+  <div class="welcome">
+    مرحبًا <strong>Go</strong>، ما هي وظيفة أحلامك؟ حدد الوظيفة لتسهيل عملية العثور عليك.
+  </div>
+
+  <div class="step">
+    <h3>👤 رفع الصورة الشخصية</h3>
+    <img src="https://tse2.mm.bing.net/th/id/OIP.yUa59Wl_oPvuWTmlPP9gyAHaEP?r=0&cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" class="profile-pic" id="profilePreview">
+    <input type="file" id="profileImage" accept="image/*">
+  </div>
+
+  <div class="step">
+    <h3>💼 الوظيفة المستهدفة</h3>
+    <label>المستوى المهني للوظيفة المرغوبة *</label>
+    <select id="jobLevel">
+      <option value="">اختر مستوى</option>
+      <option>مبتدئ</option>
+      <option>متوسط</option>
+      <option>متقدم</option>
+      <option>خبير</option>
+    </select>
+
+    <label>المسمى الوظيفي المرغوب *</label>
+    <input type="text" id="jobTitle" placeholder="مثال: محاسب">
+    <label>إضافة مسمى وظيفي آخر</label>
+    <input type="text" id="jobTitle2">
+
+    <label>بلد الوظيفة المرغوبة *</label>
+    <input type="text" id="jobCountry" placeholder="مثال: مصر">
+  </div>
+
+  <div class="step">
+    <h3>📄 البيانات الشخصية</h3>
+    <label>الاسم الكامل</label>
+    <input type="text" id="name">
+
+    <label>البريد الإلكتروني</label>
+    <input type="email" id="email">
+
+    <label>رقم الهاتف</label>
+    <input type="text" id="phone">
+
+    <label>المدينة</label>
+    <input type="text" id="city">
+  </div>
+
+  <div class="step">
+    <h3>💼 الخبرة العملية</h3>
+    <textarea id="experience" rows="4" placeholder="اكتب خبراتك العملية هنا"></textarea>
+  </div>
+
+  <div class="step">
+    <h3>🎓 التعليم</h3>
+    <input type="text" id="education" placeholder="المؤهل الدراسي، الجامعة، التخصص">
+  </div>
+
+  <button class="btn" id="saveCV">💾 حفظ السيرة الذاتية</button>
+  <div id="message" style="color:green; margin-top:10px;"></div>
+
+  <div class="step">
+    <h3>🚀 خيارات سريعة</h3>
+    <button class="btn" onclick="alert('سنستخرج معلوماتك من سيرتك الذاتية مباشرةً!')">Upload CV</button>
+    <button class="btn" onclick="alert('ابدأ من نقطة البداية خطوة بخطوة')">Start from Scratch</button>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 موقع وظيفتك - جميع الحقوق محفوظة</p>
+  <p>برمجة سالم لؤي | رقم التواصل: 01068187197 | البريد الإلكتروني: gosalm66@gmail.com</p>
+</footer>
+
+<script>
+  // عرض الصورة المرفوعة
+  document.getElementById('profileImage').addEventListener('change', function(e){
+    const file = e.target.files[0];
+    if(file){
+      const reader = new FileReader();
+      reader.onload = function(ev){
+        document.getElementById('profilePreview').src = ev.target.result;
+      }
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // حفظ البيانات بشكل مؤمن في LocalStorage
+  document.getElementById('saveCV').addEventListener('click', function(){
+    const cvData = {
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+      city: document.getElementById('city').value,
+      education: document.getElementById('education').value,
+      experience: document.getElementById('experience').value,
+      jobLevel: document.getElementById('jobLevel').value,
+      jobTitle: document.getElementById('jobTitle').value,
+      jobTitle2: document.getElementById('jobTitle2').value,
+      jobCountry: document.getElementById('jobCountry').value,
+      profileImage: document.getElementById('profilePreview').src
+    };
+    // تشفير البيانات بشكل بسيط (Base64)
+    const encodedData = btoa(JSON.stringify(cvData));
+    localStorage.setItem('secureCV', encodedData);
+    document.getElementById('message').innerText = "✅ تم حفظ السيرة الذاتية بأمان!";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YourJob - Home</title>
+  <style>
+    body {font-family: Arial,sans-serif; margin:0; background:#f9f9f9; color:#333;}
+    header, footer {background:#4CAF50; color:white; padding:15px 30px; text-align:center;}
+    header a.logo {font-size:26px; font-weight:bold; color:white; text-decoration:none;}
+    nav a {margin:0 15px; color:white; text-decoration:none; font-weight:500;}
+    nav a:hover {text-decoration:underline;}
+    .banner {background:linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://picsum.photos/1200/400?job') no-repeat center/cover; color:white; text-align:center; padding:80px 20px;}
+    .search-box {max-width:800px; margin:20px auto; display:flex; gap:10px; flex-wrap:wrap;}
+    .search-box input {flex:1; padding:12px; border:1px solid #ccc; border-radius:8px;}
+    .search-box button {background:#4CAF50; color:white; border:none; padding:12px 25px; border-radius:8px; cursor:pointer;}
+    .categories {max-width:1100px; margin:auto; padding:20px;}
+    .jobCard {background:#fff; padding:15px; margin:10px 0; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    .jobCard h3 {margin:0 0 5px 0; color:#4CAF50;}
+    .jobCard p {margin:3px 0;}
+    button.applyBtn {background:#4CAF50; color:white; border:none; padding:8px 15px; border-radius:6px; cursor:pointer;}
+    button.applyBtn:hover {background:#43a047;}
+  </style>
+</head>
+<body>
+<header>
+  <a href="index_en.html" class="logo">YourJob</a>
+  <nav>
+    <a href="index_en.html">Home</a>
+    <a href="cv_en.html">Create CV</a>
+    <a href="contact_en.html">Contact</a>
+  </nav>
+</header>
+
+<div class="banner">
+  <h2>Find Your Dream Job</h2>
+  <p>Thousands of updated jobs daily in different fields</p>
+</div>
+
+<div class="search-box">
+  <input type="text" id="searchJob" placeholder="Search job...">
+  <button onclick="filterJobs()">Search</button>
+</div>
+
+<section class="categories" id="jobsContainer">
+  <!-- Jobs will be dynamically inserted here -->
+</section>
+
+<footer>
+  <p>© 2025 YourJob - All Rights Reserved</p>
+  <p>Contact: gosalm66@gmail.com | Phone: 01068187197</p>
+</footer>
+
+<script>
+// Generate 2100 unique jobs
+const jobs = [];
+const jobTitles = [
+  'Web Developer','Graphic Designer','Network Engineer','Cyber Security Expert','Doctor','Nurse','Pharmacist','Lab Technician',
+  'Teacher','Accountant','Sales Manager','Marketing Specialist','Chef','Driver','Mechanic','Electrician','HR Specialist',
+  'Data Analyst','AI Engineer','UX/UI Designer','Content Writer','SEO Specialist','Product Manager','Social Media Manager',
+  'Customer Support','Project Manager','Business Analyst','Translator','Receptionist','Financial Analyst','Consultant',
+  'Event Planner','Interior Designer','Fashion Designer','Animator','Video Editor','Photographer','Musician','Actor',
+  'Journalist','Lawyer','Researcher','Coach','Fitness Trainer','Pilot','Hotel Manager','Travel Agent','Security Officer',
+  'Firefighter','Paramedic','Scientist','Farmer','Electrician Technician','Plumber','Carpenter','Painter','Welder','Store Manager',
+  'E-commerce Specialist','Mobile App Developer','VR/AR Developer','Streamer','AI Researcher','Space Engineer','Rocket Scientist',
+  'Digital Marketer','UX Researcher','Community Manager','NGO Specialist','Public Relations Officer','DJ','Circus Performer',
+  'Kids Program Host','Script Writer','Game Developer','Lab Researcher','Translator Arabic-English','Supply Chain Manager','QA Tester',
+  'Biomedical Engineer','Nutritionist','Therapist','Logistics Coordinator','Cybersecurity Analyst','Blockchain Developer','AI Trainer',
+  'Robotics Engineer','Cloud Engineer','Database Administrator','Backend Developer','Frontend Developer','Full Stack Developer',
+  'Motion Designer','3D Modeler','Sound Engineer','Drone Operator','Electric Vehicle Technician','Renewable Energy Engineer'
+];
+
+for(let i=1; i<=2100; i++){
+  const title = jobTitles[Math.floor(Math.random()*jobTitles.length)];
+  const company = `Company ${Math.ceil(Math.random()*1200)}`;
+  const city = `City ${Math.ceil(Math.random()*500)}`;
+  jobs.push({title, company, city});
+}
+
+// Render jobs dynamically
+const jobsContainer = document.getElementById('jobsContainer');
+
+function renderJobs(list){
+  jobsContainer.innerHTML = '';
+  list.forEach(job=>{
+    const div = document.createElement('div');
+    div.className = 'jobCard';
+    div.innerHTML = `<h3>${job.title}</h3>
+                     <p>${job.company} - ${job.city}</p>
+                     <button class="applyBtn" onclick="applyJob('${job.title}')">Apply Now</button>`;
+    jobsContainer.appendChild(div);
+  });
+}
+
+// Initial render
+renderJobs(jobs);
+
+// Search/filter function
+function filterJobs(){
+  const query = document.getElementById('searchJob').value.toLowerCase();
+  const filtered = jobs.filter(job => job.title.toLowerCase().includes(query) || job.company.toLowerCase().includes(query));
+  renderJobs(filtered);
+}
+
+// Apply button action
+function applyJob(title){
+  alert(`You clicked to apply for ${title}`);
+}
+</script>
+</body>
+</html>

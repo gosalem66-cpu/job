@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>تواصل معنا - وظيفتك</title>
+  <style>
+    body {font-family:'Tahoma',sans-serif; margin:0; background:#f9f9f9; color:#333; direction:rtl;}
+    header, footer {background:#4CAF50; color:white; padding:15px 30px; text-align:center;}
+    header a.logo {font-size:26px; font-weight:bold; color:white; text-decoration:none;}
+    nav a {margin:0 15px; color:white; text-decoration:none; font-weight:500;}
+    nav a:hover {text-decoration:underline;}
+    .container {max-width:800px; margin:30px auto; padding:20px; background:white; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);}
+    input, textarea {width:100%; padding:10px; margin:10px 0; border-radius:6px; border:1px solid #ccc;}
+    button {background:#4CAF50; color:white; border:none; padding:12px 20px; border-radius:8px; cursor:pointer; transition:0.3s;}
+    button:hover {background:#43a047;}
+    .chat {margin-top:20px; border:1px solid #ccc; border-radius:10px; padding:10px; height:300px; overflow-y:auto; background:#f8f8f8;}
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">وظيفتك</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="cv_advanced.html">إنشاء السيرة الذاتية</a>
+    <a href="contact.html">تواصل معنا</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>تواصل معنا / Chat Support</h2>
+  <p>يمكنك التواصل مع الدعم أو صاحب الموقع مباشرة عبر WhatsApp.</p>
+  <button onclick="window.open('https://wa.me/201068187197','_blank')">💬 ابدأ الشات على واتساب</button>
+
+  <div class="chat" id="chatBox">
+    <p><strong>Admin:</strong> مرحبًا! كيف يمكنني مساعدتك اليوم؟</p>
+  </div>
+
+  <input type="text" id="userMessage" placeholder="اكتب رسالتك هنا...">
+  <button onclick="sendMessage()">إرسال</button>
+</div>
+
+<footer>
+  <p>© 2025 موقع وظيفتك - جميع الحقوق محفوظة</p>
+  <p>البريد الإلكتروني: gosalm66@gmail.com | رقم التواصل: 01068187197</p>
+</footer>
+
+<script>
+function sendMessage(){
+  const msg = document.getElementById('userMessage').value;
+  if(msg.trim() !== ''){
+    const chatBox = document.getElementById('chatBox');
+    const p = document.createElement('p');
+    p.innerHTML = `<strong>You:</strong> ${msg}`;
+    chatBox.appendChild(p);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    document.getElementById('userMessage').value = '';
+    setTimeout(()=>{ 
+      const adminReply = document.createElement('p');
+      adminReply.innerHTML = `<strong>Admin:</strong> شكرًا لرسالتك، سنرد عليك قريبًا!`;
+      chatBox.appendChild(adminReply);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    },500);
+  }
+}
+</script>
+</body>
+</html>

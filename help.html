@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>وظيفتك - المساعدة</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+      color: #333;
+      direction: rtl;
+    }
+    header, footer {
+      background: #4CAF50;
+      color: white;
+      padding: 15px 30px;
+      text-align: center;
+    }
+    header a.logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+    nav a {margin: 0 15px; color: white; text-decoration: none; font-weight: 500;}
+    nav a:hover {text-decoration: underline;}
+    .container {max-width: 1100px; margin: 30px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);}
+    h2, h3 {color: #4CAF50;}
+    p {line-height: 1.7; margin-bottom: 15px;}
+    ul {margin: 15px 0 15px 20px;}
+    .faq {margin: 20px 0;}
+    .faq h4 {cursor: pointer; background: #e8f5e9; padding: 10px; border-radius: 8px;}
+    .faq p {display: none; padding: 10px; background: #f8f8f8; border-radius: 8px; margin-top: 5px;}
+  </style>
+</head>
+<body>
+<header>
+  <a href="index.html" class="logo">وظيفتك</a>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="help.html">المساعدة</a>
+    <a href="about.html">عن الموقع</a>
+    <a href="contact.html">تواصل معنا</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>صفحة المساعدة</h2>
+  <p>مرحبًا بك في صفحة المساعدة الخاصة بموقع <strong>وظيفتك</strong>. هذا القسم يهدف لتقديم الدعم والإرشادات حول كيفية استخدام الموقع والاستفادة من جميع الميزات المتاحة.</p>
+
+  <h3>أهم وظائف الموقع</h3>
+  <ul>
+    <li>البحث عن وظائف مناسبة حسب المجال، المدينة، ونوع العمل.</li>
+    <li>تقديم الطلبات مباشرة عبر الموقع بسهولة.</li>
+    <li>متابعة الشركات والحصول على إشعارات الوظائف الجديدة.</li>
+    <li>قراءة المقالات والنصائح الوظيفية لتطوير مهاراتك.</li>
+    <li>نظام تقييم الشركات لضمان الشفافية.</li>
+    <li>دردشة مباشرة مع الدعم عبر واتساب.</li>
+  </ul>
+
+  <h3>كيفية استخدام الموقع</h3>
+  <p>يمكنك البدء بإنشاء حساب، البحث عن الوظائف المناسبة، واختيار الوظائف التي تناسب مؤهلاتك وخبرتك. استخدم الفلاتر المتقدمة لتحديد المدينة، الراتب، ونوع الوظيفة.</p>
+
+  <h3>الأسئلة الشائعة</h3>
+  <div class="faq">
+    <h4>كيف أقدم على وظيفة؟</h4>
+    <p>اضغط على الوظيفة المرغوبة ثم اضغط "قدّم الآن". يمكنك تحميل سيرتك الذاتية مباشرة أو إرسال طلبك للشركة.</p>
+  </div>
+  <div class="faq">
+    <h4>كيف أتابع الشركات؟</h4>
+    <p>اضغط على زر "متابعة الشركة" داخل صفحة الشركة وسيصلك إشعار عند إضافة وظائف جديدة.</p>
+  </div>
+  <div class="faq">
+    <h4>هل يمكنني تلقي إشعارات عبر واتساب؟</h4>
+    <p>نعم، يمكنك الاشتراك في إشعارات الوظائف وسيتم إرسال الوظائف المناسبة لك مباشرة على واتساب.</p>
+  </div>
+  <div class="faq">
+    <h4>ماذا أفعل إذا واجهت مشكلة؟</h4>
+    <p>يمكنك التواصل مباشرة معنا عبر <a href="https://wa.me/201068187197" target="_blank">واتساب</a> أو عبر البريد الإلكتروني: <strong>gosalm66@gmail.com</strong></p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 موقع وظيفتك - جميع الحقوق محفوظة</p>
+  <p>برمجة سالم لؤي | رقم التواصل: 01068187197</p>
+</footer>
+
+<script>
+  const faqItems = document.querySelectorAll('.faq h4');
+  faqItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const p = item.nextElementSibling;
+      p.style.display = p.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+</script>
+</body>
+</html>
